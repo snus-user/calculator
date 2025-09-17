@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор</title>
+<style>
+    body {font-family: Arial, sans-serif; margin: 20px;}
+    nav a {margin-right: 15px;}
+    .error {color: red;}
+    .result {color: green;}
+    table {border-collapse: collapse; width: 60%;}
+    th, td {border: 1px solid #ccc; padding: 8px; text-align: center;}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'calculator' %}">Калькулятор</a>
+    <a href="{% url 'history' %}">История</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

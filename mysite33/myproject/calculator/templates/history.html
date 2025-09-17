@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>История вычислений</h2>
+{% if history %}
+<table>
+  <tr>
+    <th>Число 1</th>
+    <th>Операция</th>
+    <th>Число 2</th>
+    <th>Результат</th>
+    <th>Время</th>
+  </tr>
+  {% for h in history %}
+  <tr>
+    <td>{{ h.n1 }}</td>
+    <td>{{ h.op }}</td>
+    <td>{{ h.n2 }}</td>
+    <td>{{ h.result }}</td>
+    <td>{{ h.time }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<form method="POST" action="{% url 'clear_history' %}">
+  {% csrf_token %}
+  <button type="submit">Очистить историю</button>
+</form>
+{% else %}
+<p>История пуста.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Веб-калькулятор</h2>
+<form method="POST" action="{% url 'calculate' %}">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Вычислить</button>
+</form>
+
+{% if result is not None %}
+  <p class="result">Результат: {{ result }}</p>
+{% endif %}
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+{% endblock %}
